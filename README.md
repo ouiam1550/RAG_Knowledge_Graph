@@ -1,97 +1,92 @@
 # Graph-based RAG System (Knowledge Graph + LLM)
 
-##  Description du projet
+##  Project Description
 
-Ce projet implémente un **système RAG (Retrieval-Augmented Generation) guidé par un graphe de connaissances**, combinant :
+This project implements a **graph-guided Retrieval-Augmented Generation (RAG) system**, combining:
 
-*  **Extraction automatique d’informations depuis des documents PDF** (texte + OCR)
-*  **Construction d’un graphe de connaissances** dans **Neo4j**
-*  **Recherche contextuelle** basée sur le graphe et des embeddings
-*  **Génération de réponses** à l’aide d’un **LLM accessible en ligne (Mistral via Hugging Face Inference API)**
+*  **Automatic information extraction from PDF documents** (text + OCR)
+*  **Knowledge graph construction** using **Neo4j**
+*  **Contextual retrieval** based on the knowledge graph and embeddings
+*  **Answer generation** using an **online, free Large Language Model (Mistral via Hugging Face Inference API)**
 
-L’objectif est de fournir des réponses pertinentes et contextualisées à des questions utilisateurs, en s’appuyant à la fois sur des documents sources et sur un graphe sémantique structuré.
-
----
-
-##  Architecture générale
-
-1. **Extraction** :
-
-   * Extraction du texte depuis des fichiers PDF
-   * OCR pour les documents scannés
-
-2. **NLP & Structuration** :
-
-   * Extraction d’entités nommées avec **spaCy (fr_core_news_md)**
-   * Création de nœuds et relations dans **Neo4j**
-
-3. **Indexation & RAG** :
-
-   * Récupération d’entités depuis le graphe
-   * Construction d’un contexte pertinent
-   * Génération de réponses via un **LLM**
+The main objective is to generate **accurate and context-aware answers** to user questions by leveraging both unstructured documents and a structured semantic knowledge graph.
 
 ---
 
-##  Arborescence du projet
+##  System Architecture
+
+1. **Extraction**:
+
+   * Text extraction from PDF documents
+   * OCR for scanned documents
+
+2. **NLP & Structuring**:
+
+   * Named Entity Recognition using **spaCy (fr_core_news_md)**
+   * Creation of nodes and relationships in **Neo4j**
+
+3. **RAG Pipeline**:
+
+   * Entity retrieval from the knowledge graph
+   * Context construction
+   * Answer generation using a **Large Language Model**
+
+---
+
+##  Project Structure
 
 ```
 knowledge_graph_rag/
 │
-├── app.py                  # Point d’entrée principal
-├── requirements.txt        # Dépendances Python
-├── extraction/             # Extraction PDF / OCR
-├── knowledge_graph/        # Connexion et construction Neo4j
-├── embeddings/             # Gestion des embeddings
-├── rag/                    # Pipeline RAG et tests
-├── llm/                    # Interface LLM (Hugging Face)
-├── data/                   # Données (PDF, texte extrait)
+├── app.py                  # Main entry point
+├── requirements.txt        # Python dependencies
+├── extraction/             # PDF extraction & OCR
+├── knowledge_graph/        # Neo4j connection and graph construction
+├── embeddings/             # Embedding generation and management
+├── rag/                    # RAG pipeline and tests
+├── llm/                    # LLM interface (Hugging Face)
+├── data/                   # Input PDFs and extracted text
 └── README.md
 ```
 
 ---
 
-##  Prérequis
+##  Requirements
 
 * **Python 3.9+**
-* **Neo4j Desktop ou Neo4j Server**
-* Compte **Hugging Face** (gratuit)
-* Système Windows / Linux / macOS
+* **Neo4j Desktop or Neo4j Server**
+* **Hugging Face account (free)**
+* Windows / Linux / macOS
 
 ---
 
-##  Token du Hugging face
+##  hugging face token
 
- HF_TOKEN= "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"
-```
-
-Redémarrer le terminal après la commande.
-
----
-
+ HF_TOKEN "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"
+ 
 ##  Installation
 
-###  Cloner le projet
+###  Clone the repository
 
 ```bash
 git clone https://github.com/ouiam1550/RAG_Knowledge_Graph.git
 cd RAG_Knowledge_Graph
 ```
 
-###  Créer un environnement virtuel
+###  Create a virtual environment
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-###  Installer les dépendances
+###  Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-###  Télécharger le modèle spaCy (français)
+###  Download the spaCy French model
 
 ```bash
 python -m spacy download fr_core_news_md
@@ -99,76 +94,74 @@ python -m spacy download fr_core_news_md
 
 ---
 
-##  Configuration Neo4j
+##  Neo4j Configuration
 
-* Lancer Neo4j
-* Créer une base de données locale
-* Renseigner les identifiants dans le code :
+* Start Neo4j
+* Create a local database
+* Update credentials in the code:
 
 ```python
 Neo4jConnector(
     uri="bolt://localhost:7687",
     user="neo4j",
-    password="votre_mot_de_passe"
+    password="your_password"
 )
 ```
 
 ---
 
-##  Exécution du projet
+##  Running the Project
 
-### Lancer le pipeline complet (Extraction → Graphe → RAG)
+### Run the complete pipeline (Extraction → Graph → RAG)
 
 ```bash
 python app.py
 ```
 
-Le pipeline effectue automatiquement :
+The pipeline automatically performs:
 
-1. Extraction du texte depuis les PDF
-2. Extraction des entités
-3. Construction du graphe Neo4j
-4. Récupération du contexte
-5. Génération des réponses via le LLM
+1. Text extraction from PDFs
+2. Entity extraction
+3. Knowledge graph construction in Neo4j
+4. Context retrieval
+5. Answer generation using the LLM
 
 ---
 
-##  Exemple de sortie
+##  Example Output
 
 ```
-Question : Qu’est-ce que le RAG ?
+Question: What is Retrieval-Augmented Generation?
 
-Contexte utilisé :
-- Entité : Retrieval-Augmented Generation
-- Entité : Knowledge Graph
+Context used:
+- Entity: Retrieval-Augmented Generation
+- Entity: Knowledge Graph
 
-Réponse générée :
-Le RAG est une approche combinant la recherche d’informations et la génération de texte...
+Generated answer:
+RAG is an approach that combines information retrieval with text generation...
 ```
 
 ---
 
-##  Sécurité
+##  Security
 
-* Les clés API sont gérées via des **variables d’environnement**
-* Aucun secret n’est stocké dans le dépôt GitHub
-
----
-
-##  Perspectives d’amélioration
-
-* Ajout d’une interface web (Streamlit / FastAPI)
-* Enrichissement automatique du graphe
-* Support multilingue
-* Optimisation des requêtes Cypher
+* API keys are managed via **environment variables**
+* No secrets are committed to the GitHub repository
 
 ---
 
-##  Auteur
+##  Future Improvements
+
+* Web interface (Streamlit / FastAPI)
+* Automatic graph enrichment
+* Multilingual support
+* Cypher query optimization
+
+---
+
+##  Author
 
 **Ouiam Hendor**
-Projet académique – Système RAG guidé par un graphe de connaissances
-
----
+Academic Project – Graph-based Retrieval-Augmented Generation System
 
 

@@ -1,0 +1,9 @@
+neo4j
+sentence-transformers
+transformers
+torch
+spacy
+beautifulsoup4
+selenium
+marker-pdf
+pymupdf
